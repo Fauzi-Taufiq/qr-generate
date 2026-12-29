@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generator QR Code</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Generator QR Code</h1>
+      <p>Ubah link atau teks menjadi QR Code siap unduh — langsung di browser, 100% offline.</p>
+    </header>
+
+    <section class="card">
+      <div class="grid">
+        <div class="controls">
+          <div class="field">
+            <label for="linkInput">Link / URL</label>
+            <div class="input-row">
+              <input
+                id="linkInput"
+                type="text"
+                placeholder="https://contoh.com"
+                autocomplete="off"
+                spellcheck="false"
+                autofocus
+              >
+              <button type="button" id="pasteBtn" class="btn-icon" title="Tempel dari clipboard">Tempel</button>
+              <button type="button" id="clearBtn" class="btn-icon" title="Hapus teks">Hapus</button>
+            </div>
+            <p id="statusMsg" class="hint" aria-live="polite">Masukkan link untuk membuat QR Code.</p>
+          </div>
+
+          <button type="button" id="generateBtn" class="btn-primary">Buat QR Code</button>
+
+          <details class="options">
+            <summary>Pengaturan tampilan</summary>
+            <div class="options-grid">
+              <div class="field">
+                <label for="sizeSelect">Ukuran (PNG)</label>
+                <select id="sizeSelect">
+                  <option value="256">256 × 256 px</option>
+                  <option value="512" selected>512 × 512 px</option>
+                  <option value="768">768 × 768 px</option>
+                  <option value="1024">1024 × 1024 px</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="eccSelect">Koreksi Error</label>
+                <select id="eccSelect">
+                  <option value="L">L (7% — ringkas)</option>
+                  <option value="M" selected>M (15% — seimbang)</option>
+                  <option value="Q">Q (25% — kuat)</option>
+                  <option value="H">H (30% — maksimal)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="marginInput">Margin (quiet zone)</label>
+                <input id="marginInput" type="number" min="0" max="10" value="4">
+              </div>
+
+              <div class="field color-row">
+                <div>
+                  <label for="fgColor">Warna QR</label>
+                  <input id="fgColor" type="color" value="#111827">
+                </div>
+                <div>
+                  <label for="bgColor">Warna Latar</label>
+                  <input id="bgColor" type="color" value="#ffffff">
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="preview-panel">
+          <div id="previewBox" class="preview-box empty">
+            <canvas id="qrCanvas" width="512" height="512" aria-label="Pratinjau QR Code"></canvas>
+            <div id="placeholder" class="placeholder">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                <path d="M14 14h3v3h-3z"></path>
+                <path d="M17 17h4v4h-4z"></path>
+                <path d="M14 20h1"></path>
+                <path d="M20 14h1"></path>
+              </svg>
+              <span>Pratinjau QR Code</span>
+            </div>
+          </div>
+
+          <div id="qrMeta" class="meta"></div>
+
+          <div class="actions">
+            <button type="button" id="downloadPngBtn" class="btn-secondary" disabled>Unduh PNG</button>
+            <button type="button" id="downloadSvgBtn" class="btn-secondary" disabled>Unduh SVG</button>
+            <button type="button" id="copyBtn" class="btn-secondary" disabled>Salin Gambar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="historySection" class="card history-card" hidden>
+      <div class="history-header">
+        <h2>Riwayat Terakhir</h2>
+        <button type="button" id="clearHistoryBtn" class="btn-text">Bersihkan</button>
+      </div>
+      <ul id="historyList" class="history-list"></ul>
+    </section>
+  </main>
+
+  <script src="qrcode.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
